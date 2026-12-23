@@ -33,6 +33,7 @@ add:
 	@$(if $(INPUT_FILES),cd $(PUZ_DIR) && touch $(INPUT_FILES))
 	@if [ "$(LANGUAGE)" = "rust" ]; then \
 		cp -n $(ROOT)/templates/solve.rs $(PUZ_DIR)/solve.rs; \
+		$(MAKE) --no-print-directory -C $(ROOT) rust-project; \
 	else \
 		cp -n $(ROOT)/templates/$(TEMPLATE) $(PUZ_DIR)/solve.cpp; \
 	fi
