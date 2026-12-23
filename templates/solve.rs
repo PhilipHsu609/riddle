@@ -9,7 +9,7 @@ fn set_working_dir() {
 }
 
 // Custom input parser - modify based on problem
-fn read_input(path: &str) -> Vec<String> {
+fn read_input(path: &str) -> Vec<Item> {
     fs::read_to_string(path)
         .expect(&format!("Failed to read {}", path))
         .lines()
@@ -19,11 +19,14 @@ fn read_input(path: &str) -> Vec<String> {
 
 // Helper functions here
 
-fn part1<T>(input: &[T]) -> i64 {
+// Element type of the parsed input; keep in sync with read_input.
+type Item = String;
+
+fn part1(input: &[Item]) -> i64 {
     0
 }
 
-fn part2<T>(input: &[T]) -> i64 {
+fn part2(input: &[Item]) -> i64 {
     0
 }
 
