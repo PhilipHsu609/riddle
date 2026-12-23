@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::env;
 use std::fs;
 use std::path::Path;
@@ -23,11 +24,50 @@ fn read_input(path: &str) -> Vec<Item> {
 type Item = String;
 
 fn part1(input: &[Item]) -> i64 {
-    0
+    let idx: HashMap<char, i32> =
+        HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
+
+    let mut pos = 0;
+    let mut ret = 0;
+    let program = &input[0];
+
+    for c in program.chars() {
+        let nxt = idx[&c];
+        if nxt > pos {
+            ret += (nxt - pos) as i64;
+        } else {
+            ret += (6 - (pos - nxt)) as i64;
+        }
+        pos = nxt;
+    }
+
+    ret
 }
 
 fn part2(input: &[Item]) -> i64 {
-    0
+    let idx: HashMap<char, i32> =
+        HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
+
+    let program = &input[0];
+    let mut chars: Vec<char> = program.chars().collect();
+    chars.sort_unstable_by_key(|&c| {
+        // order: rvbgyo
+        "rvbgyo".find(c).unwrap()
+    });
+
+    let mut pos = 0;
+    let mut ret = 0;
+    for c in chars {
+        let nxt = idx[&c];
+        if nxt > pos {
+            ret += (nxt - pos) as i64;
+        } else {
+            ret += (6 - (pos - nxt)) as i64;
+        }
+        pos = nxt;
+    }
+
+    ret
 }
 
 fn main() {
@@ -35,8 +75,8 @@ fn main() {
 
     let example = read_input("example.txt");
     let input = read_input("input.txt");
-    let part1_example_ans = 0;
-    let part2_example_ans = 0;
+    let part1_example_ans = 16;
+    let part2_example_ans = 25;
 
     assert_eq!(part1(&example), part1_example_ans, "Part1 example failed");
     assert_eq!(part2(&example), part2_example_ans, "Part2 example failed");
