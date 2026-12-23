@@ -1,4 +1,3 @@
-use std::collections::HashMap;
 use std::env;
 use std::fs;
 use std::path::Path;
@@ -20,54 +19,35 @@ fn read_input(path: &str) -> Vec<Item> {
 
 // Helper functions here
 
+fn wheel(c: char) -> i64 {
+    "roygbv".find(c).unwrap() as i64
+}
+
+fn cost(colors: impl Iterator<Item = char>) -> i64 {
+    colors
+        .map(wheel)
+        .fold((0, 0), |(pos, sum), n| {
+            (n, sum + (n - pos - 1).rem_euclid(6) + 1)
+        })
+        .1
+}
+
 // Element type of the parsed input; keep in sync with read_input.
 type Item = String;
 
 fn part1(input: &[Item]) -> i64 {
-    let idx: HashMap<char, i32> =
-        HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
-
-    let mut pos = 0;
-    let mut ret = 0;
     let program = &input[0];
-
-    for c in program.chars() {
-        let nxt = idx[&c];
-        if nxt > pos {
-            ret += (nxt - pos) as i64;
-        } else {
-            ret += (6 - (pos - nxt)) as i64;
-        }
-        pos = nxt;
-    }
-
-    ret
+    cost(program.chars())
 }
 
 fn part2(input: &[Item]) -> i64 {
-    let idx: HashMap<char, i32> =
-        HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
-
     let program = &input[0];
     let mut chars: Vec<char> = program.chars().collect();
     chars.sort_unstable_by_key(|&c| {
         // order: rvbgyo
         "rvbgyo".find(c).unwrap()
     });
-
-    let mut pos = 0;
-    let mut ret = 0;
-    for c in chars {
-        let nxt = idx[&c];
-        if nxt > pos {
-            ret += (nxt - pos) as i64;
-        } else {
-            ret += (6 - (pos - nxt)) as i64;
-        }
-        pos = nxt;
-    }
-
-    ret
+    cost(chars.into_iter())
 }
 
 fn main() {
